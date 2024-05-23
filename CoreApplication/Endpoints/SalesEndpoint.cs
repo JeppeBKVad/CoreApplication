@@ -13,6 +13,11 @@ namespace CoreApplication.Endpoints
             if(!SaleModel.Insert(content.Id, content.Product, content.Amount, content.SoldAt, content.AddedBy)) return BadRequest("Failed to upload");
             return Ok();
         }
+        [HttpGet("test")]
+        public IActionResult Test()
+        {
+            return Ok("test");
+        }
         public class AuthHeaderModel
         {
             public string? Authorization { get; set; }
