@@ -23,6 +23,18 @@ The GitHub App has been validated for:
 - branch creation
 - file updates on a non-default branch
 
+## Local Invocation Test
+
+You can verify the agent endpoint locally by sending a POST request to `/invocations`:
+
+```bash
+curl -X POST http://localhost:7071/invocations \
+  -H "Content-Type: application/json" \
+  -d '{"input":"ping"}'
+```
+
+Adjust the host and port to match your local runtime. A successful response confirms that the local invocation path is reachable.
+
 ## Safety model
 
 The agent should not merge pull requests or push directly to the default branch. Proposed fixes should go through normal pull request review.
