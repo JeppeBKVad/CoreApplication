@@ -27,13 +27,24 @@ The GitHub App has been validated for:
 
 You can verify the agent endpoint locally by sending a POST request to `/invocations`:
 
-```bash
-curl -X POST http://localhost:7071/invocations \
-  -H "Content-Type: application/json" \
-  -d '{"input":"ping"}'
+```powershell
+$body = @{
+  product = "CoreApplication"
+  question = "What does this repository do? Answer using README evidence."
+  ticket_id = "LOCAL-TEST"
+  severity = "low"
+  requester = "demo@example.com"
+  create_pr_if_bug = $false
+} | ConvertTo-Json -Compress
+
+Invoke-RestMethod `
+  -Uri "http://localhost:8088/invocations" `
+  -Method Post `
+  -ContentType "application/json" `
+  -Body $body
 ```
 
-Adjust the host and port to match your local runtime. A successful response confirms that the local invocation path is reachable.
+A successful response confirms that the local invocation path is reachable.
 
 ## Safety model
 
