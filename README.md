@@ -1,28 +1,35 @@
 # CoreApplication
 
-Proof-of-concept repository for the Microsoft Foundry support agent.
+CoreApplication is a proof-of-concept C# repository used to validate the support agent flow and model a small database-backed application domain.
 
-This repository is used to validate that a GitHub App can safely interact with a codebase on behalf of an AI support workflow.
+## What this project contains
 
-## Purpose
+The project currently focuses on C# model classes that map application entities to database tables by using table and column attributes.
 
-The support agent proof of concept is intended to:
+Key model areas include:
 
-- inspect repository code when support asks product questions
-- answer with references to relevant files
-- identify likely code bugs from evidence
-- create a branch with a proposed fix
-- open a pull request for human review
+- **Users**: `UserModel` maps to the `users` table and includes lookup helpers for usernames and email addresses.
+- **API users / tokens**: `ApiUserModel` maps to the `api_users` table and includes helpers for finding API users by token or owner.
+- **Customers**: `CustomerModel` maps to the `customers` table and stores external customer identifiers and timestamps.
+- **Customer groups**: `CustomerGroupModel` maps to the `customer_group` table and tracks ownership, status, and timestamps.
+- **Customer sales**: `CustomerSaleModel` maps customer records to sale records through the `customer_sale` table.
 
-## Current POC status
+## Repository layout
 
-The GitHub App has been validated for:
+```text
+CoreApplication/
+  Models/        C# domain models and database table mappings
+```
 
-- installation lookup
-- repository read access
-- branch creation
-- file updates on a non-default branch
+## Development
 
-## Safety model
+This is a C# project. Use the standard .NET CLI from the repository root when working locally:
 
-The agent should not merge pull requests or push directly to the default branch. Proposed fixes should go through normal pull request review.
+```bash
+dotnet restore
+dotnet build
+```
+
+## Notes
+
+This repository is intended as a proof of concept. Some implementation details may be incomplete while the support-agent workflow and application model structure are being validated.
